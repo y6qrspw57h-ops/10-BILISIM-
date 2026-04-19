@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>School Network Compact</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Arial;
+color:white;
+background:linear-gradient(-45deg,#020617,#1e3a8a,#0ea5e9,#9333ea);
+background-size:400% 400%;
+animation:bg 10s infinite;
+font-size:12px;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+.box{
+width:96%;
+max-width:420px;
+background:rgba(0,0,0,0.6);
+padding:8px;
+border-radius:15px;
+backdrop-filter:blur(10px);
+}
+
+h2{
+text-align:center;
+font-size:14px;
+background:linear-gradient(90deg,red,orange,yellow,green,cyan,blue,purple);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+margin:4px;
+}
+
+.panel{
+background:rgba(255,255,255,0.08);
+padding:4px;
+border-radius:8px;
+margin-top:4px;
+font-size:11px;
+}
+
+#chat{
+height:120px;
+overflow-y:auto;
+background:rgba(255,255,255,0.08);
+padding:4px;
+border-radius:8px;
+font-size:11px;
+}
+
+.row{display:flex;gap:4px;margin-top:4px;}
+
+input,button{
+padding:5px;
+border:none;
+border-radius:6px;
+font-size:11px;
+}
+
+input{flex:1;}
+
+button{cursor:pointer;}
+
+.small{font-size:10px;opacity:0.8;}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>🌍 SCHOOL NETWORK</h2>
+
+<div class="panel">🟢 Online: <span id="online">1200</span></div>
+
+<div class="panel">
+⏳ Okul:
+<div id="schoolTimer"></div>
+</div>
+
+<div class="panel" id="holidays"></div>
+
+<div id="chat"></div>
+
+<div class="row">
+<input id="msg" placeholder="Mesaj">
+<button onclick="send()">Send</button>
+</div>
+
+</div>
+
+<script>
+
+let chat=document.getElementById("chat");
+
+/* ONLINE */
+setInterval(()=>{
+document.getElementById("online").innerText=
+1200+Math.floor(Math.random()*600);
+},3000);
+
+/* USERS */
+function nameGen(){
+const a=["Ali","Efe","Mert","Can","Yusuf","Arda","Alex","Leo","Max","Noah"];
+const b=["TR","X","Pro","HD","YT","Dev","GG"];
+return a[Math.floor(Math.random()*a.length)]
++b[Math.floor(Math.random()*b.length)]
++Math.floor(Math.random()*99);
+}
+
+const msgs=["okul","xp","level","chat","school","vacation","lol 😂"];
+
+/* SLOW CHAT */
+setInterval(()=>{
+add("👤 "+nameGen()+": "+msgs[Math.floor(Math.random()*msgs.length)]);
+},1800);
+
+/* SEND */
+function send(){
+let m=document.getElementById("msg");
+if(!m.value)return;
+
+add("🧑 You: "+m.value);
+
+setTimeout(()=>{
+add("👤 "+nameGen()+": "+msgs[Math.floor(Math.random()*msgs.length)]);
+},1200);
+
+m.value="";
+}
+
+function add(t){
+let d=document.createElement("div");
+d.innerHTML=t;
+chat.appendChild(d);
+chat.scrollTop=chat.scrollHeight;
+}
+
+/* SCHOOL TIMER */
+const end=new Date("2026-06-26 00:00:00").getTime();
+
+setInterval(()=>{
+let now=new Date().getTime();
+let d=end-now;
+
+let days=Math.floor(d/(1000*60*60*24));
+let h=Math.floor((d%(1000*60*60*24))/(1000*60*60));
+
+document.getElementById("schoolTimer").innerHTML=
+days+"g "+h+"s";
+
+},1000);
+
+/* HOLIDAYS */
+const holidays=[
+{n:"23 Nisan",d:"2026-04-23"},
+{n:"1 Mayıs",d:"2026-05-01"},
+{n:"19 Mayıs",d:"2026-05-19"},
+{n:"Yaz Tatili",d:"2026-06-26"}
+];
+
+function update(){
+let now=new Date().getTime();
+let html="📅 Tatiller:<br>";
+
+holidays.forEach(h=>{
+let t=new Date(h.d).getTime();
+let diff=Math.floor((t-now)/(1000*60*60*24));
+html+="• "+h.n+" → "+(diff<0?"Bitti":diff+"g")+"<br>";
+});
+
+document.getElementById("holidays").innerHTML=html;
+}
+
+setInterval(update,1000);
+
+</script>
+
+</body>
+</html>
